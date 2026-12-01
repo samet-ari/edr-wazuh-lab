@@ -1,0 +1,9 @@
+# /etc/audit/rules.d/wazuh.rules — agent victim-vm
+# Chargement : augenrules --load && auditctl -l
+# La clé audit-wazuh-c est reconnue par Wazuh (liste CDB audit-keys) -> règle 80792
+
+# Toute exécution de programme par root
+-a exit,always -F arch=b64 -F euid=0 -S execve -k audit-wazuh-c
+
+# Toute exécution par un utilisateur humain connecté (auid >= 1000)
+-a exit,always -F arch=b64 -F auid>=1000 -F auid!=4294967295 -S execve -k audit-wazuh-c

@@ -1,0 +1,8 @@
+*.tmp.html
+__pycache__/
+*.pyc
+.env
+
+~$*
+wazuh-install-files.tar
+wazuh-passwords.txt

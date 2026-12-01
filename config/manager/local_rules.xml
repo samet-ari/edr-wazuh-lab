@@ -1,0 +1,33 @@
+<!--
+  Règles personnalisées — /var/ossec/etc/rules/local_rules.xml (wazuh-server)
+  Vérification : /var/ossec/bin/wazuh-analysisd -t && systemctl restart wazuh-manager
+-->
+
+<!-- Job 03 : changement des connexions réseau établies -->
+<group name="local,network,">
+  <rule id="100100" level="7">
+    <if_sid>530</if_sid>
+    <match>^ossec: output: 'established connections'</match>
+    <check_diff />
+    <description>EDR: changement des connexions réseau établies sur $(agent.name)</description>
+  </rule>
+</group>
+
+<!-- Job 05 : "Download & Execute" dans un répertoire temporaire -->
+<group name="local,audit,edr_custom,">
+  <rule id="100200" level="12">
+    <if_sid>80792</if_sid>
+    <field name="audit.exe" type="pcre2">/usr/bin/(curl|wget)$</field>
+    <regex type="pcre2">a\d+="?/(tmp|var/tmp|dev/shm)/</regex>
+    <description>EDR: téléchargement d'un fichier vers un répertoire temporaire via $(audit.exe) par auid=$(audit.auid)</description>
+    <mitre><id>T1105</id></mitre>
+  </rule>
+
+  <rule id="100201" level="13">
+    <if_sid>80792</if_sid>
+    <field name="audit.exe" type="pcre2">/usr/bin/(bash|dash|sh|python3[0-9.]*)$</field>
+    <regex type="pcre2">a[1-9]\d*="?/(tmp|var/tmp|dev/shm)/</regex>
+    <description>EDR: exécution d'un script depuis un répertoire temporaire par auid=$(audit.auid)</description>
+    <mitre><id>T1059.004</id></mitre>
+  </rule>
+</group>

@@ -1,0 +1,8 @@
+# Extrait de /etc/logstash/pipelines.yml
+# Pipeline séparé pour ne pas mélanger les alertes Wazuh avec le pipeline Filebeat existant.
+
+- pipeline.id: main
+  path.config: "/etc/logstash/conf.d/*.conf"
+
+- pipeline.id: wazuh
+  path.config: "/etc/logstash/wazuh.d/*.conf"
