@@ -1,13 +1,12 @@
 # Libérer le cyberdétective — Laboratoire EDR avec Wazuh
 
-Projet scolaire de cybersécurité réalisé à **La Plateforme_** (Marseille).
-Mise en place d'un EDR open source et de tout son cycle dans un laboratoire
-**isolé** : surveiller les terminaux, détecter une attaque, y répondre
-automatiquement et centraliser les alertes dans un SIEM.
+Laboratoire personnel (home lab) : mise en place d'un EDR open source et de
+tout son cycle dans un réseau **isolé** — surveiller les terminaux, détecter
+une attaque, y répondre automatiquement et centraliser les alertes dans un SIEM.
 
 > ⚠️ **Cadre légal et éthique** — Toutes les attaques ont été simulées sur mes
 > propres machines virtuelles, dans un réseau NAT isolé, à des fins
-> **pédagogiques**. Le compte `stagiaire` et son mot de passe faible ont été
+> d'**apprentissage**. Le compte `stagiaire` et son mot de passe faible ont été
 > créés uniquement pour l'exercice. Aucun système tiers n'a été ciblé.
 
 ---
@@ -24,7 +23,7 @@ automatiquement et centraliser les alertes dans un SIEM.
 | 06 | Réponse active | Blocage IP en **~1 s**, suppression du payload en **~7 s** |
 | Bonus | Intégration SIEM | Wazuh → Logstash → Elasticsearch → Kibana |
 
-**Laboratoire** (VMware Workstation, NAT `192.168.159.0/24`) :
+**Laboratoire** (VMware Workstation sur mon poste, NAT `192.168.159.0/24`) :
 
 | Machine | IP | Rôle |
 |---|---|---|
@@ -55,7 +54,7 @@ automatiquement et centraliser les alertes dans un SIEM.
 
 ```
 docs/             Rapport complet (PDF) + captures d'écran
-presentation/     Support de soutenance (.pptx)
+presentation/     Support de présentation (.pptx)
 config/agent/     Bloc ossec.conf de l'agent + règles auditd
 config/manager/   Règles personnalisées (local_rules.xml) + réponse active + syslog_output
 active-response/  Script remove-threat.py (suppression du payload)
