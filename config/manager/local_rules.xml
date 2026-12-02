@@ -3,9 +3,10 @@
   Vérification : /var/ossec/bin/wazuh-analysisd -t && systemctl restart wazuh-manager
 -->
 
-<!-- Job 03 : changement des connexions réseau établies -->
+<!-- Job 03 : changement des connexions réseau établies
+     Niveau 4 : visible dans Wazuh, mais non transmis au SIEM (syslog_output level >= 5) -->
 <group name="local,network,">
-  <rule id="100100" level="7">
+  <rule id="100100" level="4">
     <if_sid>530</if_sid>
     <match>^ossec: output: 'established connections'</match>
     <check_diff />
