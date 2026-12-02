@@ -57,3 +57,22 @@ ls: impossible d'accéder à '/tmp/evil2.sh': Aucun fichier ou dossier de ce typ
 
 Avec 5 s d'attente, le payload s'exécute avant d'être supprimé : Wazuh fait de la
 **réponse**, pas de la **prévention**.
+
+## 5. Corrélation échecs → succès (règles 100300 / 100301)
+
+Cas 1 — mot de passe trouvé **avant** le seuil de 5763 (7 essais) → **100301** :
+
+```bash
+printf "123456\npassword\nadmin\nroot\nqwerty\nletmein\nazerty123\n" > pass.txt
+hydra -l stagiaire -P pass.txt -t 1 ssh://192.168.159.131
+sshpass -p 'azerty123' ssh stagiaire@192.168.159.131 id
+```
+
+Cas 2 — succès **après** l'alerte brute-force → **100300**.
+firewall-drop bloque l'IP 180 s : attendre la levée du blocage (timeframe de 600 s).
+
+```bash
+hydra -l stagiaire -P wrong.txt -t 4 ssh://192.168.159.131   # 5763 + blocage
+sleep 190
+sshpass -p 'azerty123' ssh stagiaire@192.168.159.131 id
+```
