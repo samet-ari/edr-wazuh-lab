@@ -1,12 +1,5 @@
-<!--
-  Règles de corrélation SSH — /var/ossec/etc/rules/correlation_rules.xml (wazuh-server)
-  Corrige l'angle mort observé au Job 04 : une connexion réussie juste après
-  des échecs restait au niveau 3 (règle 5715).
-  Vérification : /var/ossec/bin/wazuh-analysisd -t && systemctl restart wazuh-manager
--->
 <group name="local,sshd,correlation,">
 
-  <!-- Succès SSH depuis une IP qui a déclenché l'alerte brute-force (5763) -->
   <rule id="100300" level="13" timeframe="600">
     <if_sid>5715</if_sid>
     <if_matched_sid>5763</if_matched_sid>
@@ -18,13 +11,11 @@
     </mitre>
   </rule>
 
-  <!-- Succès SSH après au moins 4 échecs depuis la même IP en 2 minutes
-       (cas du mot de passe trouvé avant le seuil de 8 échecs de la règle 5763) -->
   <rule id="100301" level="12" frequency="4" timeframe="120">
     <if_sid>5715</if_sid>
     <if_matched_sid>5760</if_matched_sid>
     <same_srcip />
-    <description>EDR: connexion SSH réussie depuis $(srcip) après plusieurs échecs (brute-force sous le seuil)</description>
+    <description>EDR: connexion SSH réussie depuis $(srcip) après plusieurs échecs</description>
     <mitre>
       <id>T1110</id>
       <id>T1078</id>
